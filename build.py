@@ -80,7 +80,7 @@ def shell(fname, title, desc, body, current, sheet):
       <a href="experience.html">Experience</a>
       <a href="credentials.html">Credentials</a>
     </div>
-    <p class="call-foot"><span>{NAME}</span><span>{ROLE}</span><span>Employer data never appears on this site.</span></p>
+    <p class="call-foot"><span>{NAME}</span><span>{ROLE}</span><span>Employer reports and data files never appear on this site.</span></p>
   </div>
 </footer>
 <script src="assets/js/board.js" defer></script>
@@ -114,10 +114,10 @@ PROJECTS = [
          note="Sanitised edition. 155 automated tests pass. Built with AI assistance.",
          stack="Python · Outlook (pywin32) · openpyxl · HTML and Excel parsing",
          thumb="flow-mail.svg", w=420, h=444, pos="center top", cats="automation"),
-    dict(slug="tableau-export-bot", bay="03", bin="C", kind="Work tooling · in progress", kclass="work",
+    dict(slug="tableau-export-bot", bay="03", bin="C", kind="Work tooling · scheduled", kclass="work",
          title="Tableau export bot",
-         summary="An in-progress tool that exports a Tableau dashboard to a date-stamped Excel file, with a documented trail of what worked and what was blocked.",
-         note="168 automated tests pass. Not yet verified on the live server.",
+         summary="A tool that exports a recurring Tableau return report to a date-stamped Excel file on a schedule, with a documented trail of what worked and what was blocked along the way.",
+         note="Runs on a schedule on the work server. 168 automated tests in the published code.",
          stack="Python · Tableau REST API · Playwright · pandas",
          thumb="flow-tableau.svg", w=420, h=444, pos="center top", cats="automation dashboards"),
     dict(slug="inventory-planning", bay="04", bin="D", kind="Demonstration · fictional data", kclass="demo",
@@ -180,7 +180,7 @@ def L(href, text):
 
 CAPS = [
     ("Supply chain &amp; inventory operations",
-     "Stock analysis and distribution support at PT Erajaya Swasembada Tbk. Earlier: inventory reporting across 92+ items, and stock opname reporting for multi-platform online sales.",
+     "Nationwide inventory allocation across Erafone and iBox for 1,000+ products at PT Erajaya Swasembada Tbk.: reviewing Blue Yonder recommendations, analysing out-of-stock exposure and Days of Cover. Earlier: inventory reporting across 92+ items, and stock opname reporting.",
      "SAP S/4HANA 1909 · Blue Yonder · Excel · Tableau",
      [L("experience.html", "Experience")]),
     ("Inventory planning &amp; replenishment",
@@ -204,7 +204,7 @@ CAPS = [
      "SAP S/4HANA · Blue Yonder · Outlook · Tableau REST API",
      [L("experience.html", "Current role"), L("sap-stock-export-automation.html", "SAP GUI scripting")]),
     ("Business operations &amp; process improvement",
-     "Reviewing 30 to 120+ documents a day for data validation; supporting four audit cycles; Kanban task boards, event plans with risk tables, and meeting records that end in tracked actions.",
+     "Processing 30–120+ documents a day; preparing 50+ audit documentation sets, including working papers and audit matrices; Kanban task boards, event plans with risk tables, and meeting records that end in tracked actions.",
      "Jira · Google Docs and Sheets · Word, Excel, Outlook · Asana",
      [L("experience.html", "Audit support"), L("programme-coordination.html", "Programme coordination")]),
     ("Supply chain research &amp; responsible sourcing",
@@ -236,16 +236,16 @@ NUMBERS = [
     ("3", "Automation tools built with AI assistance", "SAP, Outlook, Tableau"),
     ("155", "Automated tests passing", "Allocation mail extraction"),
     ("20/20", "Workbook measures matching an independent recomputation", "Planning model, fictional data"),
-    ("1,000", "Store-SKU positions classified by stock health", "Planning model, fictional data"),
-    ("4", "Audit cycles supported", "Ministry of Trade of Indonesia"),
+    ("1,000+", "Products in nationwide allocation", "Erafone and iBox, PT Erajaya Swasembada Tbk."),
+    ("50+", "Audit documentation sets prepared", "Ministry of Trade of Indonesia"),
     ("3.82", "GPA out of 4.00", "International Relations, UPN “Veteran” Yogyakarta"),
 ]
 
 ROUTE = [
     ("Jun 2026 – now", "Stock Analyst and Distribution Staff", "PT Erajaya Swasembada Tbk.",
-     "Stock analysis and distribution support in SAP S/4HANA, Blue Yonder, Tableau and Excel."),
-    ("Nov 2025 – May 2026", "Administrative Staff, Internal Oversight", "Ministry of Trade of Indonesia",
-     "Graduate apprenticeship. 30 to 120+ documents a day validated; four audit cycles supported."),
+     "Nationwide allocation across Erafone and iBox for 1,000+ products; Grade A distribution KPIs; SAP S/4HANA, Blue Yonder, Tableau."),
+    ("Dec 2025 – May 2026", "Internal Audit, Compliance & Administrative Support", "Ministry of Trade of Indonesia",
+     "30–120+ documents a day; 50+ documentation sets including working papers and audit matrices."),
     ("Sep – Nov 2025", "Customer Operations Officer", "Teleperformance Indonesia",
      "60 to 123+ customer inquiries a day with accurate case documentation."),
     ("2023 – 2025", "Inventory reporting, sales administration", "Agoge · MOI Group",
@@ -351,7 +351,7 @@ def home():
       <h2 id="del-h" class="big-h">What I can deliver</h2>
       <p>Each deliverable below links to a real sample you can open or download. If one of these looks like your problem, email me and describe the report, the system and how often it runs.</p>
       <p><a class="btn" href="mailto:{EMAIL}">Email {EMAIL}</a></p>
-      <p class="hand">no employer data, ever &rarr;</p>
+      <p class="hand">no employer data files, ever &rarr;</p>
     </div>
     <ol class="shotlist">{dels}</ol>
   </div>
