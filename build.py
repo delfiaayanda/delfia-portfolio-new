@@ -180,7 +180,7 @@ def L(href, text):
 
 CAPS = [
     ("Supply chain &amp; inventory operations",
-     "Nationwide inventory allocation across Erafone and iBox for 1,000+ products at PT Erajaya Swasembada Tbk.: reviewing Blue Yonder recommendations, analysing out-of-stock exposure and Days of Cover. Earlier: inventory reporting across 92+ items, and stock opname reporting.",
+     "Nationwide inventory allocation across Erafone and iBox for approximately 128 SKUs at PT Erajaya Swasembada Tbk.: reviewing Blue Yonder recommendations, analysing out-of-stock exposure and Days of Cover. Earlier: inventory reporting across 92+ items, and stock opname reporting.",
      "SAP S/4HANA 1909 · Blue Yonder · Excel · Tableau",
      [L("experience.html", "Experience")]),
     ("Inventory planning &amp; replenishment",
@@ -236,14 +236,14 @@ NUMBERS = [
     ("3", "Automation tools built with AI assistance", "SAP, Outlook, Tableau"),
     ("155", "Automated tests passing", "Allocation mail extraction"),
     ("20/20", "Workbook measures matching an independent recomputation", "Planning model, fictional data"),
-    ("1,000+", "Products in nationwide allocation", "Erafone and iBox, PT Erajaya Swasembada Tbk."),
+    ("~128", "SKUs in nationwide allocation", "Erafone and iBox, PT Erajaya Swasembada Tbk."),
     ("50+", "Audit documentation sets prepared", "Ministry of Trade of Indonesia"),
     ("3.82", "GPA out of 4.00", "International Relations, UPN “Veteran” Yogyakarta"),
 ]
 
 ROUTE = [
     ("Jun 2026 – now", "Stock Analyst and Distribution Staff", "PT Erajaya Swasembada Tbk.",
-     "Nationwide allocation across Erafone and iBox for 1,000+ products; Grade A distribution KPIs; SAP S/4HANA, Blue Yonder, Tableau."),
+     "Nationwide allocation across Erafone and iBox for ~128 SKUs; Grade A distribution KPIs; SAP S/4HANA, Blue Yonder, Tableau."),
     ("Dec 2025 – May 2026", "Internal Audit, Compliance & Administrative Support", "Ministry of Trade of Indonesia",
      "30–120+ documents a day; 50+ documentation sets including working papers and audit matrices."),
     ("Sep – Nov 2025", "Customer Operations Officer", "Teleperformance Indonesia",
