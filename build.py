@@ -326,9 +326,30 @@ def home():
   </div>
 </section>
 
+<section class="zone ink" id="achievements" aria-labelledby="ach-h">
+  <div class="wrap two">
+    <div class="two-l">
+      {kicker("02", "Achievements", light=True)}
+      <h2 id="ach-h" class="big-h">Grand Finalist</h2>
+      <p><b>Erajaya Achievement Award 2026, Innovation Project</b></p>
+      <p>A national competition open to teams across Erajaya Group. Our team of four reached the grand final with a web app and dashboard that connects SAP S/4HANA and Blue Yonder data, so STO tracking and allocation files no longer depend on manual pulls and hand-built spreadsheets.</p>
+      <p>My part, built with AI assistance: the SAP data-pull robot, the Tableau export and the email parsing. I also helped fix the planning dashboard logic.</p>
+      <p><a class="btn light" href="credentials.html#awards">All achievements &rarr;</a></p>
+    </div>
+    <div>
+      <div class="nums">
+        <div class="num"><b>Top 5</b><span class="num-l">of 197 teams</span><span class="num-s">Grand final, company-wide</span></div>
+        <div class="num"><b>30 s</b><span class="num-l">Target file prep</span><span class="num-s">down from about 30 minutes</span></div>
+        <div class="num"><b>&lt;2%</b><span class="num-l">Target STO rejections</span><span class="num-s">down from about 25%</span></div>
+      </div>
+      <p class="fine">Prep time and rejection figures are project targets, not yet measured results. Production data is confidential and is not shown.</p>
+    </div>
+  </div>
+</section>
+
 <section class="zone" id="capabilities" aria-labelledby="cap-h">
   <div class="wrap">
-    {kicker("02", "Capabilities")}
+    {kicker("03", "Capabilities")}
     <div class="zone-head"><h2 id="cap-h">What I can do, and where it shows</h2>
     <p>Every capability links to the project or role that demonstrates it. Nothing here is listed without evidence on this site.</p></div>
     <ol class="caps">{caps}</ol>
@@ -337,7 +358,7 @@ def home():
 
 <section class="zone ink" aria-labelledby="num-h">
   <div class="wrap">
-    {kicker("03", "Roll camera", light=True)}
+    {kicker("04", "Roll camera", light=True)}
     <h2 id="num-h" class="big-h">The numbers so far</h2>
     <div class="nums">{nums}</div>
     <p class="fine">Planning-model figures describe fictional data and show that the logic works, not how a real network behaves.</p>
@@ -347,7 +368,7 @@ def home():
 <section class="zone" id="deliver" aria-labelledby="del-h">
   <div class="wrap two">
     <div class="two-l">
-      {kicker("04", "For clients and teams")}
+      {kicker("05", "For clients and teams")}
       <h2 id="del-h" class="big-h">What I can deliver</h2>
       <p>Each deliverable below links to a real sample you can open or download. If one of these looks like your problem, email me and describe the report, the system and how often it runs.</p>
       <p><a class="btn" href="mailto:{EMAIL}">Email {EMAIL}</a></p>
@@ -360,7 +381,7 @@ def home():
 <section class="zone ink" aria-labelledby="route-h">
   <div class="wrap two">
     <div class="two-l">
-      {kicker("05", "Route history", light=True)}
+      {kicker("06", "Route history", light=True)}
       <h2 id="route-h" class="big-h">Experience</h2>
       <p>From customer operations to internal oversight to stock analysis, with inventory reporting roles before that.</p>
       <p><a class="btn light" href="experience.html">Full experience &amp; leadership &rarr;</a></p>
@@ -371,7 +392,7 @@ def home():
 
 <section class="zone" aria-labelledby="cred-h">
   <div class="wrap">
-    {kicker("06", "Inspection stamps")}
+    {kicker("07", "Inspection stamps")}
     <div class="zone-head"><h2 id="cred-h">Education &amp; credentials</h2>
     <p>Certificates with verification links and the documents behind them are on the <a href="credentials.html">credentials page</a>.</p></div>
     <ul class="stamps">{stamps}</ul>
