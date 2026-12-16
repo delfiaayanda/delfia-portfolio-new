@@ -35,10 +35,19 @@ e = html.escape
 
 
 # ----------------------------------------------------------------------------- shell
-def shell(fname, title, desc, body, current, sheet):
+CALL_ROW = f"""<a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn &#8599;</a>
+      <a href="projects.html">Work samples</a>
+      <a href="experience.html">Experience</a>
+      <a href="credentials.html">Credentials</a>"""
+
+
+def shell(fname, title, desc, body, current, sheet, nav_items=None, sheet_label=None,
+          call_row=CALL_ROW, foot_role=ROLE, brand_sub="Operations board", noindex=False, home="index.html"):
     nav = "".join(
         f'<a href="{h}"' + (' aria-current="page"' if h == current else "") + f">{t}</a>"
-        for h, t, _ in NAV)
+        for h, t, *_ in (nav_items or NAV))
+    sheet_label = sheet_label or f"Sheet {sheet} of {SHEETS}"
+    robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     out = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -46,7 +55,7 @@ def shell(fname, title, desc, body, current, sheet):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="author" content="{NAME}">
+<meta name="author" content="{NAME}">{robots}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -62,8 +71,8 @@ def shell(fname, title, desc, body, current, sheet):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="index.html"><span class="brand-name">{NAME}</span><span class="brand-sub"> &mdash; Operations board</span></a>
-    <span class="sheet" aria-hidden="true">Sheet {sheet} of {SHEETS}</span>
+    <a class="brand" href="{home}"><span class="brand-name">{NAME}</span><span class="brand-sub"> &mdash; {brand_sub}</span></a>
+    <span class="sheet" aria-hidden="true">{sheet_label}</span>
     <nav class="nav" aria-label="Main">{nav}</nav>
   </div>
 </header>
@@ -75,12 +84,9 @@ def shell(fname, title, desc, body, current, sheet):
     <p class="kicker light">Call sheet &middot; the quickest way to reach me is email</p>
     <p class="call-mail"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
     <div class="call-row">
-      <a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn &#8599;</a>
-      <a href="projects.html">Work samples</a>
-      <a href="experience.html">Experience</a>
-      <a href="credentials.html">Credentials</a>
+      {call_row}
     </div>
-    <p class="call-foot"><span>{NAME}</span><span>{ROLE}</span><span>Employer reports and data files never appear on this site.</span></p>
+    <p class="call-foot"><span>{NAME}</span><span>{foot_role}</span><span>Employer reports and data files never appear on this site.</span></p>
   </div>
 </footer>
 <script src="assets/js/board.js" defer></script>
@@ -423,6 +429,155 @@ def contact():
     shell("contact.html", meta["title"], meta["description"], body, "contact.html", "06")
 
 
+# ----------------------------------------------------------------------------- VA landing page
+# Hidden page for virtual assistant applications: not in NAV, not linked from any other page,
+# marked noindex. Same facts as the rest of the site, told in a client's language.
+UPWORK = "https://www.upwork.com/freelancers/~01004626b9964dbb62"
+VA_NAV = [("#services", "Services"), ("#samples", "Samples"), ("#tools", "Tools"), ("#hire", "Hire me")]
+VA_SERVICES = [
+    ("Admin &amp; document handling",
+     "Filing, checking and preparing documents at volume: 30–120+ documents a day during my Ministry of Trade apprenticeship, 50+ documentation sets including working papers, and 200+ letters and MoUs drafted as secretary of a university study club.",
+     [L("experience.html", "Experience")]),
+    ("Email, inbox &amp; customer communication",
+     "Handled 60 to 123+ customer inquiries a day at Teleperformance while keeping case records accurate. I also built a tool that turns request emails into a clean, traceable list.",
+     [L("experience.html", "Customer operations"), L("scm-allocation-mail.html", "Email-to-list tool")]),
+    ("Spreadsheets, data entry &amp; reporting",
+     "Clean trackers and reports in Excel and Google Sheets: sourcing databases with price comparisons, inventory reports, and dashboards that summarise the numbers on one page.",
+     [L("projects.html#more", "Vendor database"), L("inventory-planning.html", "Excel model")]),
+    ("Project coordination &amp; meeting notes",
+     "Task boards, plans with owners and deadlines, and meeting notes that end in assigned action points. Directed 31 projects as chairperson of a student representative council.",
+     [L("programme-coordination.html", "Coordination sample")]),
+    ("Research &amp; written briefs",
+     "Desk research written up as clear briefs: a published journal article, an ESG case brief, a policy brief and a market mapping.",
+     [L("cobalt-supply-chain-research.html", "Research"), L("projects.html#more", "Briefs")]),
+    ("Automating repeat tasks",
+     "If a weekly report is always built the same way, I can often make it run by itself. I build these small automations with AI tools, as I have done with stock and dashboard reports at work.",
+     [L("sap-stock-export-automation.html", "Report automation"), L("tableau-export-bot.html", "Scheduled export")]),
+]
+VA_SAMPLES = [
+    ("Coordination pack",
+     "A Kanban task board, an event plan with a stakeholder map and risk table, and a meeting-notes routine that ends in tracked actions.",
+     [L("programme-coordination.html", "Open the sample")]),
+    ("Spreadsheet model with dashboard",
+     "A formula-driven Excel workbook with a one-page dashboard, a method sheet and a check sheet. Fictional data.",
+     [L("inventory-planning.html", "Read the case study"), f'<a href="{XLSX}" download>Download the workbook</a>']),
+    ("Email requests to a tracker",
+     "Request emails and attachments turned into one row per item, with complete, partial and invalid requests kept apart for review.",
+     [L("scm-allocation-mail.html", "Open the sample")]),
+    ("Vendor sourcing database and briefs",
+     "A sourcing database with comparable fields and price benchmarks, plus written briefs and plans.",
+     [L("projects.html#more", "Open the samples")]),
+]
+VA_TOOLS = ("Google Docs, Sheets, Slides and Drive · Gmail and Outlook · Word and Excel · Teams and Zoom · "
+            "Jira, Asana and Notion · Canva · Power BI (fundamentals) and Tableau · Python automation, built with AI tools")
+
+
+def va():
+    services = "".join(
+        f"""<li class="cap"><span class="code">Svc. {i:02d}</span>
+  <div class="cap-main"><h3>{t}</h3><p>{d}</p></div>
+  <div class="cap-proof"><span class="mini">Evidence</span>{"".join(f"<span>{x}</span>" for x in ev)}</div></li>"""
+        for i, (t, d, ev) in enumerate(VA_SERVICES, 1))
+    samples = "".join(
+        f"""<li><span class="code">No. {i:02d}</span><div><h3>{t}</h3><p>{d}</p>
+  <p class="del-proof"><span class="mini">Sample</span>{" &middot; ".join(s)}</p></div></li>"""
+        for i, (t, d, s) in enumerate(VA_SAMPLES, 1))
+    body = f"""
+<section class="title-card wrap" aria-labelledby="hero-name">
+  <div class="tc-text">
+    <p class="hand big">virtual assistant &mdash;</p>
+    <h1 id="hero-name">{NAME}</h1>
+    <p class="role">Virtual assistant: admin, documents, spreadsheets and research</p>
+    <p>Organised, detail-focused support for founders and small teams. My background is document-heavy admin, customer operations and stock reporting, and I can automate the tasks you repeat every week.</p>
+    <div class="journeys">
+      <a class="btn" href="#services">What I can help with <span aria-hidden="true">&darr;</span></a>
+      <a class="btn ghost" href="#hire">Hire me</a>
+    </div>
+  </div>
+  <div class="tc-side">
+    <div class="logline"><span class="pin c" aria-hidden="true"></span>
+      <p class="mini">In short</p>
+      <p class="logline-text">You hand over the admin, the inbox and the spreadsheets. I keep them accurate, documented and on time.</p>
+    </div>
+    <figure class="polaroid"><span class="pin c" aria-hidden="true"></span>
+      <img src="assets/img/portrait.jpg" width="427" height="585" alt="Portrait of {NAME}">
+    </figure>
+  </div>
+  <dl class="manifest">
+    <div><dt>Languages</dt><dd>English (EF SET C2 Proficient) · Indonesian (native)</dd></div>
+    <div><dt>Based in</dt><dd>Indonesia · GMT+7</dd></div>
+    <div><dt>Education</dt><dd>B.Soc.Sc. International Relations · GPA 3.82/4.00</dd></div>
+    <div><dt>Contact</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+  </dl>
+</section>
+
+<section class="zone" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    {kicker("01", "Services")}
+    <div class="zone-head"><h2 id="svc-h">What I can take off your plate</h2>
+    <p>Each service links to the role or sample that shows it.</p></div>
+    <ol class="caps">{services}</ol>
+  </div>
+</section>
+
+<section class="zone ink" aria-labelledby="vnum-h">
+  <div class="wrap">
+    {kicker("02", "Track record", light=True)}
+    <h2 id="vnum-h" class="big-h">Volume I have handled</h2>
+    <div class="nums">
+      <div class="num"><b>30–120+</b><span class="num-l">Documents a day</span><span class="num-s">Ministry of Trade of Indonesia</span></div>
+      <div class="num"><b>60–123+</b><span class="num-l">Customer inquiries a day</span><span class="num-s">Teleperformance Indonesia</span></div>
+      <div class="num"><b>200+</b><span class="num-l">Letters and MoUs drafted</span><span class="num-s">Secretary, university study club</span></div>
+      <div class="num"><b>589+</b><span class="num-l">Official documents reviewed</span><span class="num-s">Chairperson, student council</span></div>
+      <div class="num"><b>50+</b><span class="num-l">Documentation sets prepared</span><span class="num-s">Ministry of Trade of Indonesia</span></div>
+      <div class="num"><b>3</b><span class="num-l">Report automations built</span><span class="num-s">With AI assistance, at work</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="zone" id="samples" aria-labelledby="smp-h">
+  <div class="wrap two">
+    <div class="two-l">
+      {kicker("03", "Work samples")}
+      <h2 id="smp-h" class="big-h">See how I work</h2>
+      <p>Samples use fictional or sanitised data. Employer reports and data files are never shared.</p>
+    </div>
+    <ol class="shotlist">{samples}</ol>
+  </div>
+</section>
+
+<section class="zone ink" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    {kicker("04", "Tools", light=True)}
+    <h2 id="tools-h" class="big-h">Tools I use</h2>
+    <p class="lede">{VA_TOOLS}</p>
+  </div>
+</section>
+
+<section class="zone" id="hire" aria-labelledby="hire-h">
+  <div class="wrap">
+    {kicker("05", "Hire me")}
+    <div class="zone-head"><h2 id="hire-h">Two ways to work together</h2>
+    <p>Email me what you need help with, how many hours a week, and your time zone.</p></div>
+    <div class="contact-cards">
+      <a class="ccard" href="mailto:{EMAIL}"><span class="mini">Email</span><b>{EMAIL}</b><span class="hand">direct, fastest &rarr;</span></a>
+      <a class="ccard" href="{UPWORK}" rel="noopener" target="_blank"><span class="mini">Upwork</span><b>Hire through Upwork</b><span class="hand">if you prefer contracts and payments there &rarr;</span></a>
+    </div>
+    <p class="after-board"><a href="index.html">Full portfolio &rarr;</a></p>
+  </div>
+</section>
+"""
+    call_row = f"""<a href="{UPWORK}" rel="noopener" target="_blank">Upwork &#8599;</a>
+      <a href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn &#8599;</a>
+      <a href="#samples">Work samples</a>
+      <a href="index.html">Full portfolio</a>"""
+    shell("va.html", f"{NAME} | Virtual assistant",
+          "Virtual assistant support from Delfia Putri Yanda: admin and documents, inbox and customer communication, spreadsheets, coordination, research and task automation.",
+          body, "", "", nav_items=VA_NAV, sheet_label="Remote · GMT+7", call_row=call_row,
+          foot_role="Virtual assistant: admin, documents, spreadsheets and research",
+          brand_sub="Virtual assistant", noindex=True, home="va.html")
+
+
 SIMPLE = [("about", "04"), ("experience", "03"), ("credentials", "05")]
 
 
@@ -452,4 +607,4 @@ def details():
 
 
 if __name__ == "__main__":
-    home(); projects(); details(); simple_pages(); contact()
+    home(); projects(); details(); simple_pages(); contact(); va()
